@@ -10,6 +10,10 @@ let presence = {};
 let presenceLoaded = false;
 
 function mode() { return settings.mode; }
+const connected = () => db() && db().kind === 'firebase';
+const offlineNote = () => isFirebaseConfigured
+  ? `<p class="note">⚠️ Couldn't reach the online server, so online play and shared scores won't sync right now. Check your internet connection and refresh the page.</p>`
+  : `<p class="note">⚠️ Online sync isn't set up yet, so "Online" only works between tabs in this browser. See README.md to connect Firebase.</p>`;
 function me() { return settings.me; }
 
 // ---------- presence (online mode) ----------
@@ -72,7 +76,7 @@ function screenWho() {
       ${PLAYERS.map(p => `<button class="mode-card card who ${pcls(p)}" data-p="${p}">
         <div class="big-emoji">${EMOJI[p]}</div><h2>${p}</h2></button>`).join('')}
     </div>
-    ${!isFirebaseConfigured ? `<p class="note">⚠️ Online sync isn't set up yet, so "Online" only works between tabs in this browser. See README.md to connect Firebase.</p>` : ''}
+    ${!connected() ? offlineNote() : ''}
   </section>`;
   app.querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
     settings.me = b.dataset.p; settings.mode = 'online';
@@ -115,7 +119,7 @@ function screenGames() {
     }
   }
   app.innerHTML = `
-    ${!isFirebaseConfigured && mode() === 'online' ? `<p class="note">⚠️ Firebase isn't connected yet: online play only syncs between tabs of this browser and scores stay on this device. See README.md.</p>` : ''}
+    ${!connected() && mode() === 'online' ? offlineNote() : ''}
     ${presenceHtml}
     ${rivalryBar(r)}
     ${CATEGORIES.map(c => `

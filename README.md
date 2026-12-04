@@ -41,7 +41,7 @@ Until Firebase is set up, the site still works: Together mode is complete, and O
 3. On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
 4. After about a minute the site is live at `https://<your-username>.github.io/our-arcade/`. Send the link to Justina 💌
 
-Any later change is just `git add -A`, `git commit -m "…"` and `git push`.
+For any later change, run `python stamp-version.py` first (so phones load the new version instead of a cached one), then `git add -A`, `git commit -m "…"` and `git push`.
 
 ## Run locally
 ```powershell
