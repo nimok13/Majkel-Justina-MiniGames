@@ -1,12 +1,11 @@
-// Paste your Firebase web app config here (see README.md, "Setting up the shared online part").
-// Until this is filled in, the site still works: "Together" mode is fully playable and
-// "Online" mode only syncs between tabs of the same browser (handy for testing).
+// Firebase web app config for the shared online part (Realtime Database).
+// This is a public identifier, not a secret: access is controlled by database.rules.json.
 export const firebaseConfig = {
-  apiKey: "PASTE_API_KEY_HERE",
-  authDomain: "",
-  databaseURL: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyCxdBMbSKPhvNun7EqHEvsrdUBbubL8VU8",
+  authDomain: "majkel-justina-arcade.firebaseapp.com",
+  databaseURL: "https://majkel-justina-arcade-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "majkel-justina-arcade",
+  storageBucket: "majkel-justina-arcade.firebasestorage.app",
+  messagingSenderId: "741441870079",
+  appId: "1:741441870079:web:38a465d042424905d354ca"
 };
